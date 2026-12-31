@@ -352,19 +352,5 @@ function showPolicyDetail(tabKey) {
   detailView.style.flexDirection = "column";
 }
 
-// First-Visit Terms & Privacy Popup (Minimal Style)
-function initConsentPopup() {
-  const accepted = localStorage.getItem("chartvisuals_policies_accepted");
-  if (accepted !== "true") {
-    document.getElementById("consentModal").classList.add("open");
-  }
-}
-
-function acceptPolicies() {
-  localStorage.setItem("chartvisuals_policies_accepted", "true");
-  document.getElementById("consentModal").classList.remove("open");
-}
-
-// Initial render & consent check
+// Initial render
 renderProducts(products);
-initConsentPopup();
